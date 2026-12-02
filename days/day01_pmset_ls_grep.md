@@ -35,3 +35,24 @@ sudo pmset -a disablesleep 0
 # 4. 특정 폴더에서 html 파일만 골라서 보기
 ls -la ~/Antigravity/01_Projects/pokara | grep html
 ```
+
+---
+
+## 3. Git 초기 설정 & 원격 저장소 연결 (오늘 직접 겪은 실전)
+
+| 명령어 / 옵션 | 풀네임 (Full Name) | 뜻과 역할 | 실사용빈도 |
+| :--- | :--- | :--- | :---: |
+| **`git init`** | **Git Init**ialize | 현재 폴더를 Git 버전 관리 저장소로 초기화 | ⭐⭐⭐ (최초 1회) |
+| **`git add .`** | **Git Add** (All) | 현재 폴더의 모든 변경 파일을 스테이징(업로드 대기열)에 담기 | ⭐⭐⭐⭐⭐ (매일) |
+| **`git commit -m`** | **Git Commit** (**M**essage) | 대기열에 담긴 파일들을 설명 메모(`-m`)와 함께 로컬에 저장 | ⭐⭐⭐⭐⭐ (매일) |
+| **`git remote add`** | **Git Remote Add** | 로컬 저장소에 원격(GitHub) 주소 별명(`origin`)을 새로 등록 | ⭐⭐⭐ (최초 1회) |
+| **`git remote set-url`** | **Git Remote Set URL** | 이미 등록된 원격 주소(`origin`)를 새 주소로 수정 | ⭐⭐⭐ (수정 시) |
+| **`git remote -v`** | **Git Remote** (**V**erbose) | 현재 연결된 원격 저장소 주소를 자세히 확인 | ⭐⭐⭐⭐ |
+| **`git push -u`** | **Git Push** (**U**pstream) | 로컬 커밋을 GitHub로 전송 (`-u`는 최초 1회 기본 연결 기억) | ⭐⭐⭐⭐⭐ (매일) |
+
+### 💡 오늘 겪은 트러블슈팅 기록
+* **상황**: `git remote add origin https://github.com/본인아이디/PJT_CLI.git`을 먼저 실행한 뒤, 뒤늦게 실제 아이디(`monmi333`)로 `git remote add origin ...`을 다시 실행함.
+* **에러**: `error: remote origin already exists.` + `Repository not found.`
+* **원인**: `add`는 이미 `origin`이라는 이름이 있으면 덮어쓰지 않고 막기 때문에, 기존 잘못된 주소(`본인아이디`)가 그대로 남아 `push`가 실패함.
+* **해결**: `git remote set-url origin https://github.com/monmi333/PJT_CLI.git` 으로 기존 `origin` 주소를 덮어써서 해결!
+
