@@ -108,6 +108,17 @@ sudo grep ' 404 ' /var/log/nginx/access.log | awk '{print $7}'
 * **원인**: `sudo`는 `echo` 명령어에만 적용되고, `>` 리다이렉션 처리는 관리자 권한이 아닌 일반 사용자 셸에서 수행되기 때문.
 * **해결**: `sudo bash -c 'echo "Hello world!" > /usr/share/nginx/html/index.html'` 처럼 **서브셸(`bash -c`)** 전체를 `sudo`로 실행해 쓰기 권한까지 루트로 승격시켜 해결!
 
+### 💡 Windows(NAS) 환경 Git 연동 트러블슈팅 기록
+1. **네트워크 드라이브(`N:\`) 소유권 차단 (`dubious ownership`)**
+   * **에러**: `fatal: detected dubious ownership in repository at '//youpark/...'`
+   * **해결**: `git config --global --add safe.directory '%(prefix)///youpark/homes/youpark/Antigravity/01_Projects/PJT_CLI'` 로 예외 등록.
+2. **Git 사용자 정보 미등록 (`Author identity unknown`)**
+   * **원인**: NAS 폴더는 같아도 `git config --global` 설정은 각 PC 로컬에 저장되므로 Windows에서 최초 1회 등록 필요.
+   * **해결**: `git config --global user.name "monmi333"` 및 `user.email` 등록.
+3. **기존 원격 저장소와 이력 불일치 (`rejected - non-fast-forward`)**
+   * **원인**: GitHub에 이미 Day 1 커밋이 있는데 로컬에서 `git init`으로 새로 시작해 커밋 이력이 달라짐.
+   * **해결**: 로컬의 미추적(`U`) 중복 파일(`day01_pmset_ls_grep.md`) 정리 후 `git pull origin main --allow-unrelated-histories`로 이력을 합치고 `git push -u origin main` 실행.
+
 ### 💡 CLI 생산성 & 로그 처리 3대 도구
 * **`Tab` 자동완성**: 긴 경로(`/usr/share/nginx/html`) 입력 시 `Tab` 키로 오타 방지. 후보가 여러 개일 때는 `Tab`을 연속 2회 입력해 전체 목록 확인.
 * **파이프 (`|`)**: 앞 명령어의 표준 출력(`stdout`)을 임시 파일 없이 뒤 명령어의 표준 입력(`stdin`)으로 바로 전달.
